@@ -25,10 +25,12 @@ export function LoginPage() {
       setSubmitting(true);
       setError("");
       const user = await login({ email, password });
-      if (redirectTo) {
+      if (user.role === "admin") {
+        const adminTarget =
+          redirectTo && redirectTo.startsWith("/admin") ? redirectTo : "/admin";
+        navigate(adminTarget, { replace: true });
+      } else if (redirectTo && !redirectTo.startsWith("/admin")) {
         navigate(redirectTo, { replace: true });
-      } else if (user.role === "admin") {
-        navigate("/admin", { replace: true });
       } else {
         navigate("/dashboard", { replace: true });
       }
