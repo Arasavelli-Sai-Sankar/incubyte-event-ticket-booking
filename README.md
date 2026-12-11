@@ -2,6 +2,10 @@
 
 StagePass is a full-stack event ticket booking application with a React frontend and a Node.js/Express backend. It supports user registration and login, event discovery and search, ticket booking and cancellation, and administrator event management.
 
+## Live Demo
+
+The StagePass frontend is deployed on Render: [Open StagePass](https://incubyte-event-ticket-booking-1.onrender.com).
+
 ## Features
 
 ### Users
@@ -251,5 +255,4 @@ AI assistance improved development speed and helped surface edge cases and confi
 - [x] Complete AI conversation history in `prompts/`
 - [x] My AI Usage section
 - [x] All source changes committed
-
-Deployment is optional and is not currently configured.
+- [x] Deployed application link (Render)
