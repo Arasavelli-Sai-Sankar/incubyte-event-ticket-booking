@@ -1,3 +1,4 @@
+const os = require("os");
 const mongoose = require("mongoose");
 
 /**
@@ -10,7 +11,11 @@ async function connectDB(uri = process.env.MONGODB_URI) {
     throw new Error("MONGODB_URI is not defined in environment variables");
   }
 
-  return mongoose.connect(uri);
+  return mongoose.connect(uri, {
+    serverSelectionTimeoutMS: 5000,
+    // Supply Node's built-in os adapter explicitly so MongoDB driver v7 works in Jest CJS VM
+    runtimeAdapters: { os },
+  });
 }
 
 module.exports = { connectDB };
