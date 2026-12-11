@@ -1,8 +1,8 @@
 require("dotenv").config({ quiet: true });
 const mongoose = require("mongoose");
-const { connectDB } = require("./config/db");
-const User = require("./models/User");
-const Event = require("./models/Event");
+const { connectDB } = require("../config/db");
+const User = require("../models/User");
+const Event = require("../models/Event");
 
 function daysFromNow(days, hour = 19) {
   const date = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
