@@ -1,6 +1,7 @@
-
 const express = require("express");
 const cors = require("cors");
+const authRoutes = require("./routes/authRoutes");
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -15,5 +16,19 @@ app.get("/api/health", (req, res) => {
     message: "Event Ticket Booking API is running",
   });
 });
+
+// API Routes
+app.use("/api/auth", authRoutes);
+
+// 404 handler for unknown API routes
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+});
+
+// Centralized error handler
+app.use(errorHandler);
 
 module.exports = app;
