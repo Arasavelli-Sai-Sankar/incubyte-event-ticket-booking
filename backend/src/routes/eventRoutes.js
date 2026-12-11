@@ -9,6 +9,7 @@ const {
   deleteEvent,
   addSeats,
 } = require("../controllers/eventController");
+const { bookEventTickets } = require("../controllers/bookingController");
 const { protect, optionalAuth, authorize } = require("../middleware/auth");
 const { validateRequest } = require("../middleware/validate");
 
@@ -67,6 +68,18 @@ router.put(
 );
 
 router.delete("/:id", protect, authorize("admin"), deleteEvent);
+
+router.post(
+  "/:id/book",
+  protect,
+  [
+    body("tickets")
+      .isInt({ min: 1 })
+      .withMessage("Number of tickets must be a whole number of at least 1"),
+  ],
+  validateRequest,
+  bookEventTickets
+);
 
 router.post(
   "/:id/add-seats",
