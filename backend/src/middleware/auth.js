@@ -36,6 +36,27 @@ async function protect(req, res, next) {
 }
 
 /**
+ * Optionally decode JWT Bearer token if present without failing unauthenticated requests.
+ */
+async function optionalAuth(req, res, next) {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return next();
+    }
+    const token = authHeader.split(" ")[1];
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id);
+    if (user) {
+      req.user = user;
+    }
+  } catch (error) {
+    // Ignore invalid optional tokens so public reads continue unaffected
+  }
+  return next();
+}
+
+/**
  * Restrict route access to specified user roles.
  */
 function authorize(...roles) {
@@ -50,4 +71,4 @@ function authorize(...roles) {
   };
 }
 
-module.exports = { protect, authorize };
+module.exports = { protect, optionalAuth, authorize };
