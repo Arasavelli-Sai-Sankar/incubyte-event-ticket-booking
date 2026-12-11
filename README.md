@@ -244,11 +244,12 @@ AI assistance improved development speed and helped surface edge cases and confi
 
 ## Submission Checklist
 
-- [ ] Public GitHub repository or Git bundle
-- [ ] Comprehensive project README
+- [x] Public GitHub repository or Git bundle
+- [x] Comprehensive project README
 - [x] Final application screenshots
 - [x] Backend test report
 - [x] Complete AI conversation history in `prompts/`
 - [x] My AI Usage section
-- [ ] All source changes committed
-- [ ] Optional deployed application link
+- [x] All source changes committed
+
+Deployment is optional and is not currently configured.
